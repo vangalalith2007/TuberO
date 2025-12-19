@@ -1,0 +1,25 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Tubero" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="colorPrimary">@color/green_primary</item>
+        <item name="colorOnPrimary">@color/green_on_primary</item>
+        <item name="colorPrimaryContainer">@color/green_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/green_on_primary_container</item>
+
+        <item name="colorSecondary">@color/green_secondary</item>
+        <item name="colorOnSecondary">@color/green_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/green_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/green_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/green_tertiary</item>
+        <item name="colorOnTertiary">@color/green_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/green_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/green_on_tertiary_container</item>
+
+        <item name="android:colorBackground">@color/green_background</item>
+        <item name="colorSurface">@color/green_surface</item>
+    </style>
+
+    <style name="Theme.Tubero" parent="Base.Theme.Tubero" />
+</resources>

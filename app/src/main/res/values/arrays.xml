@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="countries">
+        <item>India</item>
+        <item>Sri Lanka</item>
+        <item>Africa</item>
+    </string-array>
+    
+    <string-array name="radius_options">
+        <item>5 km</item>
+        <item>10 km</item>
+        <item>50 km</item>
+        <item>All</item>
+    </string-array>
+</resources>

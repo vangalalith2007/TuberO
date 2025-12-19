@@ -1,0 +1,30 @@
+# Android
+.gradle/
+build/
+local.properties
+*.hprof
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+app/build/
+app/google-services.json
+
+# iOS
+ios_app/build/
+ios_app/DerivedData/
+ios_app/*.xcworkspace
+ios_app/xcuserdata/
+ios_app/*.moved-aside
+ios_app/*.xcuserstate
+ios_app/.DS_Store
+
+# General
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+java_pid*.hprof
+build_log.txt

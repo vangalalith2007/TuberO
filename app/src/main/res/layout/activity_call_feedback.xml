@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center"
+    android:background="@color/white">
+
+    <!-- Icon -->
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:src="@android:drawable/ic_menu_call"
+        android:tint="@color/green_primary"
+        android:layout_marginBottom="24dp"/>
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Call Feedback"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginBottom="8dp"/>
+
+    <!-- Operator Name -->
+    <TextView
+        android:id="@+id/tvOperatorName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="How was your call with Operator?"
+        android:textSize="16sp"
+        android:textColor="@color/black"
+        android:gravity="center"
+        android:layout_marginBottom="32dp"/>
+
+    <!-- Radio Group for Options -->
+    <RadioGroup
+        android:id="@+id/rgFeedbackOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp">
+
+        <RadioButton
+            android:id="@+id/rbAttended"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="✅ Call Attended"
+            android:textSize="18sp"
+            android:textColor="@color/black"
+            android:padding="16dp"
+            android:background="?attr/selectableItemBackground"/>
+
+        <RadioButton
+            android:id="@+id/rbCanceled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="❌ Call Canceled"
+            android:textSize="18sp"
+            android:textColor="@color/black"
+            android:padding="16dp"
+            android:layout_marginTop="8dp"
+            android:background="?attr/selectableItemBackground"/>
+
+        <RadioButton
+            android:id="@+id/rbWrongNumber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📞 Wrong Number"
+            android:textSize="18sp"
+            android:textColor="@color/black"
+            android:padding="16dp"
+            android:layout_marginTop="8dp"
+            android:background="?attr/selectableItemBackground"/>
+
+        <RadioButton
+            android:id="@+id/rbNotReachable"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📵 Not Reachable"
+            android:textSize="18sp"
+            android:textColor="@color/black"
+            android:padding="16dp"
+            android:layout_marginTop="8dp"
+            android:background="?attr/selectableItemBackground"/>
+
+    </RadioGroup>
+
+    <!-- Submit Button -->
+    <Button
+        android:id="@+id/btnSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Submit Feedback"
+        android:textSize="18sp"
+        android:textColor="@color/white"
+        android:background="@color/green_primary"
+        android:padding="16dp"
+        android:textStyle="bold"/>
+
+</LinearLayout>
