@@ -403,7 +403,7 @@ class OperatorListActivity : AppCompatActivity(), OnMapReadyCallback {
         allOperators.clear()
         var completedFetches = 0
 
-        android.util.Log.d("TuberODebug", "OperatorListActivity: Fetching details for ${operatorIds.size} operators")
+        Logger.d("OperatorList", "Fetching details for ${operatorIds.size} operators")
         updateStatusMessage("Fetching details for ${operatorIds.size} operators...")
 
         for (operatorId in operatorIds) {

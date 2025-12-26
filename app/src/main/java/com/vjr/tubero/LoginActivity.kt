@@ -97,7 +97,7 @@ class LoginActivity : AppCompatActivity() {
 
     private fun setupCountrySpinner() {
         val countries = countryMap.keys.toList()
-        val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, countries)
+        val adapter = ArrayAdapter(this, R.layout.dropdown_item_black, countries)
         spinnerCountry.setAdapter(adapter)
         spinnerCountry.setText(countries[0], false) // Default to India
 
@@ -211,20 +211,27 @@ class LoginActivity : AppCompatActivity() {
         override fun onVerificationFailed(e: FirebaseException) {
             if (isFinishing) return
             showLoading(false)
-            Logger.e("LoginActivity", "onVerificationFailed: ${e.message}", e)
-            Logger.e("LoginActivity", "Error Code: ${(e as? com.google.firebase.auth.FirebaseAuthException)?.errorCode}")
             
-            // Check if this is a test phone number
-            val isTestNumber = currentPhoneNumber.startsWith("+9199999999") || currentPhoneNumber.contains("1234567890")
+            val errorCode = (e as? com.google.firebase.auth.FirebaseAuthException)?.errorCode
+            Logger.e("LoginActivity", "onVerificationFailed: ${e.message}, Code: $errorCode", e)
             
-            if (e is com.google.firebase.auth.FirebaseAuthInvalidCredentialsException) {
-                tilPhoneNumber.error = "Invalid phone number format."
-            } else if (e is com.google.firebase.FirebaseTooManyRequestsException) {
-                Toast.makeText(this@LoginActivity, "Quota exceeded. Try again later.", Toast.LENGTH_SHORT).show()
-            } else {
-                // Show detailed error for debugging
-                val errorMsg = "Verification failed: ${e.localizedMessage}"
-                Toast.makeText(this@LoginActivity, errorMsg, Toast.LENGTH_LONG).show()
+            when {
+                e is com.google.firebase.auth.FirebaseAuthInvalidCredentialsException -> {
+                    tilPhoneNumber.error = "Invalid phone number format."
+                }
+                e is com.google.firebase.FirebaseTooManyRequestsException -> {
+                    Toast.makeText(this@LoginActivity, "Quota exceeded or unusual activity. Try again later.", Toast.LENGTH_LONG).show()
+                }
+                errorCode == "ERROR_PROJECT_NOT_FOUND" -> {
+                    Toast.makeText(this@LoginActivity, "Configuration error. Please contact support.", Toast.LENGTH_LONG).show()
+                }
+                errorCode == "ERROR_APP_NOT_AUTHORIZED" -> {
+                    Toast.makeText(this@LoginActivity, "App not authorized. This usually means SHA-1 is missing in Firebase.", Toast.LENGTH_LONG).show()
+                }
+                else -> {
+                    val errorMsg = "Verification failed: ${e.localizedMessage ?: "Unknown error"}"
+                    Toast.makeText(this@LoginActivity, errorMsg, Toast.LENGTH_LONG).show()
+                }
             }
             
             showPhoneInput()

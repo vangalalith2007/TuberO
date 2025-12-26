@@ -65,7 +65,7 @@ class SplashActivity : AppCompatActivity() {
     private fun logAppSignature() {
         try {
             val info = packageManager.getPackageInfo(packageName, android.content.pm.PackageManager.GET_SIGNATURES)
-            for (signature in info.signatures) {
+            info.signatures?.forEach { signature ->
                 val md = java.security.MessageDigest.getInstance("SHA")
                 md.update(signature.toByteArray())
                 val digest = md.digest()

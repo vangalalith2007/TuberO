@@ -28,3 +28,9 @@ Thumbs.db
 *.swp
 java_pid*.hprof
 build_log.txt
+*.keystore
+keystore.properties
+*.py
+build_error.txt
+RELEASE_CHECKLIST.md
+.vscode/

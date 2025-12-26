@@ -242,9 +242,19 @@ class MainActivity : AppCompatActivity() {
                     if (isFinishing) return@addOnSuccessListener
                     isChecking = false
                     if (!documents.isEmpty) {
-                        // Operator exists
-                        val intent = Intent(this, OperatorDashboardActivity::class.java)
-                        startActivity(intent)
+                        // Operator exists, check call count
+                        val document = documents.documents[0]
+                        val callCount = document.getLong("callCount")?.toInt() ?: 0
+                        
+                        if (callCount >= 50) {
+                            // Payment required
+                            val intent = Intent(this, PaymentActivity::class.java)
+                            startActivity(intent)
+                        } else {
+                            // Access granted
+                            val intent = Intent(this, OperatorDashboardActivity::class.java)
+                            startActivity(intent)
+                        }
                     } else {
                         // Operator does not exist, ask to register
                         showRegistrationDialog(phoneNumber)

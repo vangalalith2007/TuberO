@@ -27,16 +27,9 @@ class DashboardMachineryAdapter(
             capacity.text = item.capacityClass
             makeModel.text = item.makeModel
 
-            // Map machinery type ID to icon dynamically
-            val resourceName = item.typeId.lowercase()
-            val context = itemView.context
-            val iconRes = context.resources.getIdentifier(resourceName, "drawable", context.packageName)
-
-            if (iconRes != 0) {
-                icon.setImageResource(iconRes)
-            } else {
-                icon.setImageResource(android.R.drawable.ic_menu_gallery) // Default fallback
-            }
+            // Map machinery type ID to icon using robust mapper
+            val iconRes = com.vjr.tubero.utils.MachineryIconMapper.getIconRes(item.typeId)
+            icon.setImageResource(iconRes)
         }
     }
 

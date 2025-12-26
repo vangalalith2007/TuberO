@@ -21,16 +21,9 @@ class MachineryAdapter(
         fun bind(machinery: MachineryType) {
             name.text = machinery.name
             
-            // Map machinery type ID to icon dynamically
-            val resourceName = machinery.id.lowercase()
-            val context = itemView.context
-            val iconRes = context.resources.getIdentifier(resourceName, "drawable", context.packageName)
-
-            if (iconRes != 0) {
-                icon.setImageResource(iconRes)
-            } else {
-                icon.setImageResource(android.R.drawable.ic_menu_gallery) // Default fallback
-            }
+            // Map machinery type ID to icon using robust mapper
+            val iconRes = com.vjr.tubero.utils.MachineryIconMapper.getIconRes(machinery.id, machinery.name)
+            icon.setImageResource(iconRes)
 
             itemView.setOnClickListener {
                 onItemClick(machinery)

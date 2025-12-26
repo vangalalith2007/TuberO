@@ -152,10 +152,10 @@ class VariantSelectionActivity : AppCompatActivity() {
                 // Setup spinner
                 val spinnerAdapter = ArrayAdapter(
                     this,
-                    android.R.layout.simple_spinner_item,
+                    R.layout.spinner_item_black,
                     capacityClassList
                 )
-                spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_black)
                 spinnerCapacityClass.adapter = spinnerAdapter
 
                 // Display first variant set if available

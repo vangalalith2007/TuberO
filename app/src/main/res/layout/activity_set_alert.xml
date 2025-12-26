@@ -126,7 +126,8 @@
             android:layout_height="wrap_content"
             android:text="Create Alert"
             android:padding="12dp"
-            android:textSize="16sp" />
+            android:textSize="16sp"
+            android:layout_marginBottom="32dp" />
 
     </LinearLayout>
 </ScrollView>

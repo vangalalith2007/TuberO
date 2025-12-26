@@ -111,8 +111,8 @@ class OperatorRegistrationActivity : AppCompatActivity() {
                     typeNames.add(type.name)
                 }
                 
-                val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, typeNames)
-                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                val adapter = ArrayAdapter(this, R.layout.spinner_item_black, typeNames)
+                adapter.setDropDownViewResource(R.layout.spinner_dropdown_item_black)
                 spinnerMachineryType.adapter = adapter
                 
                 spinnerMachineryType.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
@@ -161,8 +161,8 @@ class OperatorRegistrationActivity : AppCompatActivity() {
         
         val capacityClasses = allVariantsForType.map { it.capacity_class }.distinct().sorted()
         
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, capacityClasses)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        val adapter = ArrayAdapter(this, R.layout.spinner_item_black, capacityClasses)
+        adapter.setDropDownViewResource(R.layout.spinner_dropdown_item_black)
         spinnerCapacityClass.adapter = adapter
         
         spinnerCapacityClass.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
@@ -184,7 +184,7 @@ class OperatorRegistrationActivity : AppCompatActivity() {
         val filteredVariants = allVariantsForType.filter { it.capacity_class == capacityClass }
         val capacityValues = filteredVariants.map { it.capacity_value }.distinct().sorted()
         
-        val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, capacityValues)
+        val adapter = ArrayAdapter(this, R.layout.dropdown_item_black, capacityValues)
         actvCapacityValue.setAdapter(adapter)
         
         actvCapacityValue.setOnItemClickListener { _, _, position, _ ->
@@ -210,8 +210,8 @@ class OperatorRegistrationActivity : AppCompatActivity() {
         }
         val makes = filteredVariants.map { it.make }.distinct().sorted()
         
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, makes)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        val adapter = ArrayAdapter(this, R.layout.spinner_item_black, makes)
+        adapter.setDropDownViewResource(R.layout.spinner_dropdown_item_black)
         spinnerMake.adapter = adapter
         
         spinnerMake.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
@@ -236,7 +236,7 @@ class OperatorRegistrationActivity : AppCompatActivity() {
         }
         val models = filteredVariants.map { it.model }.distinct().sorted()
         
-        val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, models)
+        val adapter = ArrayAdapter(this, R.layout.dropdown_item_black, models)
         actvModel.setAdapter(adapter)
         
         actvModel.setOnItemClickListener { _, _, position, _ ->
