@@ -51,11 +51,8 @@ class LoginActivity : AppCompatActivity() {
     private var resendToken: PhoneAuthProvider.ForceResendingToken? = null
 
     // State
-    private val countryMap = mapOf(
-        "India (+91)" to "+91",
-        "Sri Lanka (+94)" to "+94",
-        "South Africa (+27)" to "+27"
-    )
+    private lateinit var countryDisplayNameToIso: Map<String, String>
+    private var selectedIsoCode = "IN"
     private var selectedCountryCode = "+91"
     private var currentPhoneNumber = ""
     private var countDownTimer: CountDownTimer? = null
@@ -96,18 +93,27 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun setupCountrySpinner() {
-        val countries = countryMap.keys.toList()
-        val adapter = ArrayAdapter(this, R.layout.dropdown_item_black, countries)
+        // Load countries from CountryCodeMapper
+        countryDisplayNameToIso = com.vjr.tubero.utils.CountryCodeMapper.getCountryDisplayNameToIsoMap()
+        
+        val displayNames = countryDisplayNameToIso.keys.toList().sorted()
+        val adapter = ArrayAdapter(this, R.layout.dropdown_item_black, displayNames)
         spinnerCountry.setAdapter(adapter)
-        spinnerCountry.setText(countries[0], false) // Default to India
+        
+        // Default to India if available
+        val defaultDisplayName = displayNames.find { it.startsWith("India") } ?: displayNames[0]
+        spinnerCountry.setText(defaultDisplayName, false)
+        
+        selectedIsoCode = countryDisplayNameToIso[defaultDisplayName] ?: "IN"
+        selectedCountryCode = com.vjr.tubero.utils.CountryCodeMapper.getPhoneCode(selectedIsoCode) ?: "+91"
+        tilPhoneNumber.prefixText = "$selectedCountryCode "
 
         spinnerCountry.setOnItemClickListener { _, _, position, _ ->
-            val selectedCountry = countries[position]
-            selectedCountryCode = countryMap[selectedCountry] ?: "+91"
+            val selectedDisplayName = adapter.getItem(position) ?: return@setOnItemClickListener
+            selectedIsoCode = countryDisplayNameToIso[selectedDisplayName] ?: "IN"
+            selectedCountryCode = com.vjr.tubero.utils.CountryCodeMapper.getPhoneCode(selectedIsoCode) ?: "+91"
             tilPhoneNumber.prefixText = "$selectedCountryCode "
         }
-        
-        tilPhoneNumber.prefixText = "$selectedCountryCode "
     }
 
     private fun setupListeners() {
@@ -138,8 +144,8 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
-        if (phoneNumber.length != 10) {
-            tilPhoneNumber.error = "Phone number must be 10 digits"
+        if (phoneNumber.length < 7 || phoneNumber.length > 15) {
+            tilPhoneNumber.error = "Enter a valid phone number"
             return
         }
 
@@ -303,8 +309,8 @@ class LoginActivity : AppCompatActivity() {
     private fun onAuthSuccess() {
         // Save phone number locally for app logic
         prefs.setPhoneNumber(currentPhoneNumber)
-        prefs.setCountryCode(getCountryCodeFromPrefix(selectedCountryCode))
-        prefs.setCountryName(getCountryNameFromPrefix(selectedCountryCode))
+        prefs.setCountryCode(selectedIsoCode)
+        prefs.setCountryName(com.vjr.tubero.utils.CountryCodeMapper.getCountryName(selectedIsoCode))
         prefs.setPhonePrefix(selectedCountryCode)
         prefs.setPhoneVerified(true)
 
@@ -360,23 +366,17 @@ class LoginActivity : AppCompatActivity() {
         countDownTimer?.cancel()
     }
 
+    // Helper methods no longer needed as we use selectedIsoCode and selectedCountryCode directly
+    /*
     private fun getCountryCodeFromPrefix(prefix: String): String {
-        return when (prefix) {
-            "+91" -> "IN"
-            "+94" -> "LK"
-            "+27" -> "ZA"
-            else -> "IN"
-        }
+        return com.vjr.tubero.utils.CountryCodeMapper.getIsoCodeFromPhoneCode(prefix) ?: "IN"
     }
 
     private fun getCountryNameFromPrefix(prefix: String): String {
-        return when (prefix) {
-            "+91" -> "India"
-            "+94" -> "Sri Lanka"
-            "+27" -> "South Africa"
-            else -> "India"
-        }
+        val isoCode = getCountryCodeFromPrefix(prefix)
+        return com.vjr.tubero.utils.CountryCodeMapper.getCountryName(isoCode) ?: "India"
     }
+    */
 
     override fun onBackPressed() {
         if (layoutOtpSection.visibility == View.VISIBLE) {

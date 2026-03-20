@@ -149,6 +149,14 @@ class MainActivity : AppCompatActivity() {
         tvDetectedCountry.text = "Country: $detectedCountry"
         tvDetectedPhone.text = "Phone: ${phoneNumber ?: "Not detected"}"
         
+        // SYNC CHECK: If prefs say we have a phone, but Firebase says NO USER, force logout
+        if (!phoneNumber.isNullOrEmpty() && com.google.firebase.auth.FirebaseAuth.getInstance().currentUser == null) {
+            Logger.e("MainActivity", "Session mismatch! Prefs have phone but FirebaseAuth user is null.")
+            Toast.makeText(this, "Warning: Firebase Session missing. Data saves may fail.", Toast.LENGTH_LONG).show()
+            // changePhoneNumber() // STOP THE LOOP: Don't force logout automatically
+            // return
+        }
+        
         validateDeviceReadiness()
     }
 
@@ -345,13 +353,20 @@ class MainActivity : AppCompatActivity() {
             }
 
             // Save customer
+            val currentUser = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
+            val customerId = currentUser?.uid ?: java.util.UUID.randomUUID().toString()
+            
+            Logger.d("MainActivity", "Attempting to save customer. Auth UID: ${currentUser?.uid}, Document ID: $customerId")
+            
             val newCustomer = com.vjr.tubero.data.Customer(
-                id = java.util.UUID.randomUUID().toString(),
+                id = customerId,
                 name = name,
                 email = email,
                 phone = phoneNumber,
                 country = detectedCountry
             )
+            
+            Logger.d("MainActivity", "Customer Data: $newCustomer")
 
             lifecycleScope.launch {
                 val repository = com.vjr.tubero.data.CustomerRepository()
@@ -359,11 +374,13 @@ class MainActivity : AppCompatActivity() {
                 
                 if (success) {
                     if (isFinishing) return@launch
+                    Logger.d("MainActivity", "Customer saved successfully!")
                     bottomSheetDialog.dismiss()
                     // Toast.makeText(this@MainActivity, "Profile created!", Toast.LENGTH_SHORT).show()
                     navigateToMachinerySelection()
                 } else {
-                    // Toast.makeText(this@MainActivity, "Failed to save profile. Try again.", Toast.LENGTH_SHORT).show()
+                     Logger.e("MainActivity", "Failed to save customer. Check Firestore Rules or Permissions.")
+                     Toast.makeText(this@MainActivity, "Failed to save profile. Permission Denied?", Toast.LENGTH_LONG).show()
                 }
             }
         }
